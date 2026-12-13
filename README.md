@@ -2,36 +2,39 @@
 
 Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the [Agenteca](https://github.com/agenteca) catalog, without leaving [OpenCode](https://opencode.ai). Every change is shown as a plan before anything is written.
 
-It brings three things into OpenCode:
+It brings into OpenCode:
 
-- the `/hub` command;
 - the `hub` skill, which tells the assistant how to use the catalog safely;
-- the `agenteca` MCP server (`@agenteca/mcp`), which does the work.
+- the hosted Agenteca MCP server (`https://agenteca.org/mcp`), which searches and reads the catalog without running anything on your computer;
+- with `ahub`, the `/hub` command too.
+
+To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.2.4 …` in your project, after showing you the plan; OpenCode asks you before each command.
 
 ## Install
 
-With [`ahub`](https://github.com/agenteca/agenteca-cli), for every project:
-
-```bash
-ahub add agenteca/agenteca-opencode -g --tool opencode
-```
-
-`ahub` shows the plan first: the skill in `~/.agents/skills/hub/`, the command in `~/.config/opencode/commands/hub.md`, and the MCP server added to `~/.config/opencode/opencode.json`. `ahub remove agenteca-opencode -g` takes everything back out.
-
-Without `ahub`, add the MCP server to `~/.config/opencode/opencode.json` yourself:
+Add two lines to `~/.config/opencode/opencode.json` (or to `opencode.json` in a project):
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://agenteca.org/opencode/skills/"],
   "mcp": {
     "servers": {
-      "agenteca": { "type": "local", "command": ["npx", "-y", "@agenteca/mcp@0.2.0"] }
+      "agenteca": { "type": "remote", "url": "https://agenteca.org/mcp" }
     }
   }
 }
 ```
 
-then copy `.apm/skills/hub/` to `~/.config/opencode/skills/hub/` and `.apm/prompts/hub.prompt.md` to `~/.config/opencode/commands/hub.md`.
+The first line loads the `hub` skill from the Agenteca site (an [OpenCode HTTP skill catalog](https://opencode.ai/docs/skills/)); the second connects the hosted MCP server.
+
+With [`ahub`](https://github.com/Agenteca/agenteca-cli), the same for every project, plus the `/hub` command:
+
+```bash
+ahub add Agenteca/agenteca-opencode -g --tool opencode
+```
+
+`ahub` shows the plan first: the skill in `~/.agents/skills/hub/`, the command in `~/.config/opencode/commands/hub.md`, and the MCP server added to `~/.config/opencode/opencode.json`. `ahub remove agenteca-opencode -g` takes everything back out.
 
 ## Use
 
@@ -42,15 +45,17 @@ then copy `.apm/skills/hub/` to `~/.config/opencode/skills/hub/` and `.apm/promp
 /hub update
 ```
 
+Without the `/hub` command, ask in your own words, for example “find a code review agent in the Agenteca catalog”.
+
 The assistant shows the plan (files, configuration changes, every hook and MCP server with its command, the security scan) and installs only after you agree.
 
 ## Requirements
 
-Node.js 22 or later (the MCP server runs with `npx`). OpenCode V2.
+OpenCode V2. To install packages: Node.js 20 or later (`ahub` runs with `npx`).
 
 ## Privacy
 
-The MCP server runs `ahub`, which counts installs anonymously: see [install counts](https://github.com/agenteca/agenteca-cli#install-counts) to turn it off.
+The hosted MCP server receives your searches and the names of the packages you read. `ahub` counts installs anonymously: see [agenteca.org/privacy](https://agenteca.org/privacy), and turn it off with `ahub config set install-count off`.
 
 ## License
 

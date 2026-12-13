@@ -19,8 +19,11 @@ const version = /^version: (\S+)$/m.exec(manifest)?.[1];
 check(/^name: agenteca$/m.test(manifest), 'apm.yml: name must be "agenteca"');
 check(/^\d+\.\d+\.\d+$/.test(version ?? ''), 'apm.yml: version must be x.y.z');
 check(/^targets: \[opencode\]$/m.test(manifest), 'apm.yml: targets must be [opencode]');
-// The MCP server is pinned to the version of this package, released together.
-check(manifest.includes(`"@agenteca/mcp@${version}"`), `apm.yml: @agenteca/mcp must be pinned to ${version}`);
+// The MCP server is the hosted Agenteca server: nothing is started on the user's computer.
+check(/transport: http\n\s+url: https:\/\/agenteca\.org\/mcp$/m.test(manifest), 'apm.yml: the agenteca MCP server must be https://agenteca.org/mcp over http');
+// The skill pins the version of ahub it runs.
+const pins = [...read('.apm/skills/hub/SKILL.md').matchAll(/@agenteca\/cli@([^\s`]+)/g)].map((m) => m[1]);
+check(pins.length > 0 && pins.every((v) => /^\d+\.\d+\.\d+$/.test(v)) && new Set(pins).size === 1, 'skills/hub: @agenteca/cli must be pinned to one exact version');
 
 const skill = frontmatter(read('.apm/skills/hub/SKILL.md'));
 check(/^name: hub$/m.test(skill), 'skills/hub: name must be "hub"');
