@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-19
+
+### Changed
+
+- The skill runs `@agenteca/cli` 0.2.5: reading a package of the Agenteca catalog takes well under a second, from the files the catalog indexed, with no clone.
+
 ## [0.3.0] - 2026-12-13
 
 ### Changed
