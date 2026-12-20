@@ -8,7 +8,7 @@ It brings into OpenCode:
 - the hosted Agenteca MCP server (`https://agenteca.org/mcp`), which searches and reads the catalog without running anything on your computer;
 - with `ahub`, the `/hub` command too.
 
-To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.2.5 …` in your project, after showing you the plan; OpenCode asks you before each command.
+To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.4.2 …` in your project, after showing you the plan; OpenCode asks you before each command.
 
 ## Install
 
