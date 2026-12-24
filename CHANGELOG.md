@@ -5,6 +5,13 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-24
+
+### Fixed
+
+- The plan shown before an installation names the tools that receive the package, not every tool of the project (`@agenteca/cli` 0.8.2).
+- The skill also shows the warnings of `ahub` with the plan.
+
 ## [0.3.3] - 2026-12-24
 
 ### Added
