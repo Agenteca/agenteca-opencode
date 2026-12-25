@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-25
+
+### Changed
+
+- The first installation of a package is faster: only the folder it needs is downloaded, not the whole git repository (`@agenteca/cli` 0.8.3).
+
 ## [0.3.4] - 2026-12-24
 
 ### Fixed
