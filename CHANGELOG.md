@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-26
+
+### Fixed
+
+- The files that a skill or a command names outside its own folder are installed with it, in `.agents/shared/` (`@agenteca/cli` 0.8.5).
+
 ## [0.3.6] - 2026-12-26
 
 ### Changed
