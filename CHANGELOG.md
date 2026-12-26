@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-26
+
+### Changed
+
+- Packs by profession: `/hub install pack:<name>` can take only the extensions you choose in a pack, and connects only the software you ask for (`@agenteca/cli` 0.9.0).
+
 ## [0.3.8] - 2026-12-26
 
 ### Fixed
