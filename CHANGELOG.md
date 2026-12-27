@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.11] - 2026-12-27
+
+### Fixed
+
+- Two packages with a skill, a command or an agent of the same name install together: the second one gets another name (`setup` becomes `kit-setup`), and the plan says so (`@agenteca/cli` 0.10.2). Until now the second one was refused.
+
 ## [0.3.10] - 2026-12-26
 
 ### Added
