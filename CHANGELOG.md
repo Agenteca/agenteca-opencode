@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.12] - 2026-12-28
+
+### Added
+
+- The private space of your company: `/hub login` signs you in with a code that you enter on GitHub, and `/hub spaces` shows what the space lets you install. The extensions of the space are then searched, installed and updated by name, like the others (`ahub` 0.11.0).
+
 ## [0.3.11] - 2026-12-27
 
 ### Fixed

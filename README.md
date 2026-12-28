@@ -8,7 +8,7 @@ It brings into OpenCode:
 - the hosted Agenteca MCP server (`https://agenteca.org/mcp`), which searches and reads the catalog without running anything on your computer;
 - with `ahub`, the `/hub` command too.
 
-To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.10.2 …` in your project, after showing you the plan; OpenCode asks you before each command.
+To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.11.0 …` in your project, after showing you the plan; OpenCode asks you before each command.
 
 ## Install
 
@@ -43,7 +43,10 @@ ahub add Agenteca/agenteca-opencode -g --tool opencode
 /hub info code-review@agenteca
 /hub install code-review@agenteca
 /hub update
+/hub login
 ```
+
+`/hub login` signs you in to the private space of your company, whose extensions are then found and installed like the others.
 
 Without the `/hub` command, ask in your own words, for example “find a code review agent in the Agenteca catalog”.
 
@@ -56,6 +59,8 @@ OpenCode V2. To install packages: Node.js 20 or later (`ahub` runs with `npx`).
 ## Privacy
 
 The hosted MCP server receives your searches and the names of the packages you read. `ahub` counts installs anonymously: see [agenteca.org/privacy](https://agenteca.org/privacy), and turn it off with `ahub config set install-count off`.
+
+If you sign in for the private space of your company (`/hub login`, with a code that you enter on GitHub yourself), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
 
 ## License
 
