@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-28
+
+### Added
+
+- The site that a company has for itself: when you give its address, the assistant signs you in there, with a code that you enter on that site, and its extensions are then searched and installed like the others (`ahub` 0.12.0).
+
 ## [0.3.12] - 2026-12-28
 
 ### Added
