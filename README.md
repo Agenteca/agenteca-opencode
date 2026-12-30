@@ -8,7 +8,7 @@ It brings into OpenCode:
 - the hosted Agenteca MCP server (`https://agenteca.org/mcp`), which searches and reads the catalog without running anything on your computer;
 - with `ahub`, the `/hub` command too.
 
-To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.14.0 …` in your project, after showing you the plan; OpenCode asks you before each command.
+To install a package, the skill has OpenCode run `npx -y @agenteca/cli@0.14.1 …` in your project, after showing you the plan; OpenCode asks you before each command.
 
 ## Install
 
@@ -54,7 +54,7 @@ The assistant shows the plan (files, configuration changes, every hook and MCP s
 
 ## Requirements
 
-OpenCode V2. To install packages: Node.js 20 or later (`ahub` runs with `npx`).
+OpenCode V2. To install packages: Node.js 22 or later and [Git](https://git-scm.com/downloads) (`ahub` runs with `npx`).
 
 ## Privacy
 

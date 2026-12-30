@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.16] - 2026-12-30
+
+### Fixed
+
+- On a computer without Git, `ahub` 0.14.1 says so, instead of `spawn git ENOENT`, and the skill tells the assistant what to do: point to the download page of Git, and install nothing itself. The README says what installing needs: Node.js 22 or later, and Git.
+
 ## [0.3.15] - 2026-12-29
 
 ### Changed
