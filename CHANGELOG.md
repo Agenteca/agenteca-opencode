@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.20] - 2027-01-01
+
+### Changed
+
+- `ahub` 0.17.0: the security check now blocks an extension that sends your passwords or access keys to the internet, or that asks the assistant to hide something from you right next to a dangerous order. Until now it only gave a warning.
+
 ## [0.3.19] - 2027-01-01
 
 ### Fixed
