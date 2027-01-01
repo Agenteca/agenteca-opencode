@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and the
 
 ## [Unreleased]
 
+## [0.3.25] - 2027-01-01
+
+### Fixed
+
+- With `ahub` 0.19.3: when the catalog is down or overloaded, it is said so within 15 seconds, no longer as a search without result.
+
 ## [0.3.24] - 2027-01-01
 
 ### Fixed
